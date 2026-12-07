@@ -1,0 +1,104 @@
+<!--
+    Colors.Dark.xaml —— 暗色主题设计令牌（颜色）
+    ============================================================
+    与 Colors.Light.xaml **逐键对应**（键名集合必须完全相同，见 Light 文件头说明）。
+
+    1. **不是简单反色**。深色界面靠「明度层次」表达层级，而不是靠描边：
+       底色最暗 → 卡片提亮 → 悬停再提亮。硬加白描边会很脏。
+    2. **"浅色底"类令牌必须反转语义**：亮色下 PrimaryLight(#EEF1FE) 是"淡蓝色块"，
+       暗色下要变成"**深蓝色块**"(#232A47) —— 否则出现白底白字。
+       属于这一类的有：PrimaryLight / PrimarySoft / SuccessLight / WarningLight /
+       DangerLight / SurfaceSunken / TitleBarHover。
+    3. **主色略微提亮**（#4F6BED → #5B74F0）：同一个靛蓝在大面积深底上会显得发闷，
+       提亮约 6% 才能在深灰背景上保持"醒目但不刺眼"。
+    4. **文字对比度按 WCAG 重算**：深底上 #E8EAF0 对 #1A1D23 ≈ 13:1（远超正文 4.5:1）；
+       TextTertiary 用 #8A93A6 ≈ 5.6:1（次要说明要 ≥4.5:1，比亮色版更严一点，
+       因为深底上的灰字比白底上的灰字更"发糊"）。
+    5. **阴影用纯黑**：深色界面里 #1F2430 那种偏蓝的深色做阴影几乎是不可见的，
+       改用纯黑并依赖卡片自身提亮来区分层次。
+    6. **保持品牌色不变**：Success/Warning/Danger 三个语义色的**主色值**沿用亮色版
+       （深底上它们依然醒目），只有它们的 Light 变体反转成深色。
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ────────── 背景 / 表面（自暗到亮，形成层级） -->
+    <Color x:Key="AppBgColor">#FF17130F</Color>
+    <Color x:Key="SurfaceColor">#FF201A13</Color>
+    <Color x:Key="SurfaceAltColor">#FF292118</Color>
+    <!-- Sunken = 比 AppBg 更暗（凹槽感），亮色版它是"比底色略深" → 这里更深 -->
+    <Color x:Key="SurfaceSunkenColor">#FF110D09</Color>
+    <!-- 弹窗底（深色）：比 AppBg 亮一档，比 Surface 暗一档，和浅色版同一层级。 -->
+    <Color x:Key="DialogBgColor">#FF1E1710</Color>
+
+    <!-- ────────── 实心主按钮（2026-10-14 去蓝新增）
+         深色主题：**浅灰底 + 深字**（与浅色主题反向，保证对比度）。
+         ⚠️ 两份色源的键名必须逐一对齐，缺一个深色下就会出现刺眼白块。 -->
+    <Color x:Key="SolidBtnBgColor">#FFEADFCB</Color>
+    <Color x:Key="SolidBtnFgColor">#FF17130F</Color>
+
+    <!-- 2026-12-06：标准档滑块底色。比凹槽（SurfaceSunken #15181D）亮一档的深灰蓝，
+         与浅色主题的白对应；不能用白 —— 选中文字在深色下是浅色，白底会看不清。 -->
+    <Color x:Key="SpeedStandardThumbColor">#FF3A2F22</Color>
+
+    <!-- ────────── 主色（靛蓝，全应用唯一强调色；深底上提亮约 6%） -->
+    <Color x:Key="PrimaryColor">#FFD24B3E</Color>
+    <!-- ⚠️ 浅色底 → 深色底（语义反转）：亮色版是淡蓝色块，这里必须是深蓝色块 -->
+    <Color x:Key="PrimaryLightColor">#FF3A1E17</Color>
+    <Color x:Key="PrimarySoftColor">#FF4A2620</Color>
+
+    <!-- ────────── 语义色（主色值沿用；Light 变体反转为深底） -->
+    <Color x:Key="SuccessColor">#FF2FA37B</Color>
+    <Color x:Key="WarningColor">#FFE0A22E</Color>
+    <Color x:Key="WarningLightColor">#FF33280F</Color>
+    <Color x:Key="DangerColor">#FFE05C4E</Color>
+    <Color x:Key="DangerLightColor">#FF3A1D18</Color>
+
+    <!-- ────────── 文字 -->
+    <Color x:Key="TextPrimaryColor">#FFF2E8D8</Color>
+    <Color x:Key="TextSecondaryColor">#FFCBB89A</Color>
+    <!--
+        深底上的次要说明文字。亮色版是 #7B8496（白底 4.6:1），
+        深底上要**反向提亮**才够对比：#8A93A6 对 #1A1D23 ≈ 5.6:1。
+        ⚠️ 不要直接沿用亮色版的 #7B8496 —— 它在深底只有 ≈3.7:1，会明显发糊。
+    -->
+    <Color x:Key="TextTertiaryColor">#FFA8926E</Color>
+    <Color x:Key="TextOnPrimaryColor">#FFFFF8EC</Color>
+
+    <!-- ────────── 阴影（深色界面里偏蓝的深灰几乎不可见 → 用纯黑） -->
+    <Color x:Key="ShadowColor">#FF000000</Color>
+    <Color x:Key="ShadowStrongColor">#FF000000</Color>
+
+    <!-- ────────── 波纹（与亮色版同键名；浅色波纹配深色底） -->
+    <Color x:Key="RippleColor">#1FF2E8D8</Color>
+
+    <!-- ────────── 头像底色（深底上略降饱和，避免过于跳脱） -->
+    <Color x:Key="AvatarTint1Color">#FFD24B3E</Color>
+    <Color x:Key="AvatarTint2Color">#FFE0913F</Color>
+    <Color x:Key="AvatarTint3Color">#FF9AA84A</Color>
+    <Color x:Key="AvatarTint4Color">#FFC56A3A</Color>
+    <Color x:Key="AvatarTint5Color">#FFA8702F</Color>
+
+    <!-- ────────── 容量占用率色阶（深底上略提亮，保持可辨） -->
+    <Color x:Key="CapacityLowColor">#FF2FA37B</Color>
+    <Color x:Key="CapacityMidColor">#FFE0A22E</Color>
+    <Color x:Key="CapacityHighColor">#FFE05C4E</Color>
+
+    <!-- ────────── 描边 / 分隔（深底上用"提亮"表达边界，而不是白线） -->
+    <Color x:Key="BorderColor">#FF3B3125</Color>
+    <Color x:Key="BorderStrongColor">#FF574733</Color>
+
+    <!-- ────────── 滚动条 -->
+    <Color x:Key="ScrollThumbColor">#FF574733</Color>
+    <Color x:Key="ScrollThumbHoverColor">#FF6E5A3E</Color>
+
+    <!-- ────────── 标题栏 -->
+    <Color x:Key="TitleBarColor">#FF1C1710</Color>
+    <Color x:Key="TitleBarHoverColor">#FF2A2118</Color>
+    <!-- 关闭按钮悬停红：深色下略降亮度，避免刺眼 -->
+    <Color x:Key="TitleBarCloseHoverColor">#FFD62E3D</Color>
+
+    <!-- ────────── 模态遮罩（居中浮层背后的压暗层，如解析历史面板） -->
+    <Color x:Key="OverlayColor">#A6000000</Color>
+
+</ResourceDictionary>

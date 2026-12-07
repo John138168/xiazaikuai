@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Chitu/Chitu.csproj" />
+    <Project Path="src/Chitu.Core/Chitu.Core.csproj" />
+    <Project Path="src/Chitu.Providers/Chitu.Providers.csproj" />
+    <Project Path="src/Chitu.DownloadEngine/Chitu.DownloadEngine.csproj" />
+    <Project Path="src/Chitu.Application/Chitu.Application.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Chitu.SelfTest/Chitu.SelfTest.csproj" />
+  </Folder>
+</Solution>
